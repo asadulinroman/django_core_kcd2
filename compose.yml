@@ -1,0 +1,68 @@
+services:
+  nginx:
+    image: nginx:latest
+    container_name: nginx-server
+    restart: always
+    networks:
+      - dbnet
+    expose:
+      - 8088
+    ports:
+      - "80:8088"
+    volumes:
+      - ./kingdomcomedeliverance2/static:/app/www/kingdomcomedeliverance2/static
+      - ./kingdomcomedeliverance2/media:/app/www/kingdomcomedeliverance2/media
+      - ./kingdomcomedeliverance2/media:/app/www/kingdomcomedeliverance2/logs
+      - ./nginx:/etc/nginx/conf.d
+    depends_on:
+      - kingdomcomedeliverance2
+
+  kingdomcomedeliverance2:
+    build: ./kingdomcomedeliverance2
+    image: kingdomcomedeliverance2
+    container_name: kingdomcomedeliverance2
+    restart: always
+    command: "gunicorn -c gunicorn.py kingdomcomedeliverance2.wsgi"
+    env_file:
+      - .env
+    links:
+      - "postgres:dbps"
+    networks:
+      - dbnet
+    volumes:
+      - ./kingdomcomedeliverance2:/app/www/kingdomcomedeliverance2
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    ports:
+      - "8080:8080"
+    links:
+      - "postgres:db"
+    networks:
+      - dbnet
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:18-alpine
+    container_name: psgr
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    networks:
+      - dbnet
+
+networks:
+  dbnet:
+    driver: bridge
+
+volumes:
+  postgres-data:
