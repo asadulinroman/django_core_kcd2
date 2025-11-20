@@ -1,0 +1,11 @@
+{% extends 'base.html'%}
+{% block content %}
+<div id='content'>
+    <h1>{{ post.name }}</h1>
+    {% if post.path %}
+    <div class="post-image">
+        <img src="{{post.path.url}}" alt="{{ post.name }}">
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

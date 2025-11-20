@@ -1,0 +1,12 @@
+{% extends 'base.html'%}
+{% block content %}
+<div id='content'>
+    <h1>{{ title }}</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p><button type="submit" onclick="return confirm('Вы уверены, что хотите удалить это изображение?')">
+        Удалить</button></p>
+    </form>
+</div>
+{% endblock %}

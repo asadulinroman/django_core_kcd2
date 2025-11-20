@@ -1,0 +1,9 @@
+{% for cat in cats %}
+    <li>
+        {% if cat.id == cat_selected %}
+            <a href="{% url 'category' cat.id %}" class="active">{{ cat.name }}</a>
+        {% else %}
+            <a href="{% url 'category' cat.id %}">{{ cat.name }}</a>
+        {% endif %}
+    </li>
+{% endfor %}

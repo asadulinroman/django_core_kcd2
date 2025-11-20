@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    background: #121212;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+#wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#menu {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+            url('/static/kcd2/images/32615_1.jpg') center/80% no-repeat;
+    padding: 20px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #333;
+    min-height: 150px;
+}
+
+#menu a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    transition: background 0.3s ease, color 0.3s ease;
+    font-size: 16px;
+}
+
+#menu a:hover {
+    background: #333;
+    color: #fff;
+}
+
+/* Основной контент */
+#page {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Боковая панель */
+#side-bar {
+    width: 250px;
+    background: #1e1e1e;
+    padding: 20px;
+    border-right: 1px solid #333;
+    overflow-y: auto;
+}
+
+#side-bar ul {
+    list-style: none;
+}
+
+#side-bar li {
+    margin-bottom: 10px;
+}
+
+#side-bar a {
+    color: #ffffff;
+    text-decoration: none;
+    display: block;
+    padding: 10px 15px;
+    border-radius: 4px;
+    transition: background 0.3s, padding-left 0.2s;
+}
+
+#side-bar a:hover {
+    background: #333;
+    padding-left: 20px;
+}
+
+#side-bar a.active {
+    background: #444;
+    color: white;
+    font-weight: bold;
+    border-left: 4px solid #007bff;
+}
+
+/* Центральный контент */
+#content {
+    flex: 1;
+    background: #1a1a1a;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Заголовки */
+h1, h2, h3 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Формы */
+form {
+    background: #252525;
+    padding: 25px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cccccc;
+}
+
+form input[type="text"],
+form input[type="file"],
+form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background: #333;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+form button {
+    background: #444;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+form button:hover {
+    background: #555;
+}
+
+/* Убираем маркеры и сдвигаем ВСЕ карточки вправо */
+#content ul {
+    list-style: none;
+    padding-left: 0;
+    width: 100%;
+}
+
+#content li {
+    margin-bottom: 25px;
+    margin-left: 10%;   /* ← СДВИГАЕМ ВЕСЬ ЭЛЕМЕНТ СПИСКА ВПРАВО */
+    margin-right: auto;
+    width: 100%;
+    max-width: 600px;   /* ширина карточки */
+}
+
+/* Карточка изображения — сдвигаем ВЕСЬ блок на 20% вправо */
+.image-item {
+    background: #252525;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    text-align: left;
+}
+
+.image-item h3 {
+    margin-bottom: 10px;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.image-item p {
+    margin: 5px 0;
+    color: #cccccc;
+}
+
+.image-item a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.image-item a:hover {
+    text-decoration: underline;
+}
+
+/* Обёртка для изображения */
+.image-wrapper {
+    width: 100%;
+    max-width: 450px;
+    overflow: hidden;
+    padding: 10px;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+.image-wrapper:hover img {
+    transform: scale(1.03);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    #side-bar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #333;
+    }
+
+    #content {
+        padding: 15px;
+    }
+
+    .image-item {
+        max-width: 100%;
+        margin-left: 0;
+    }
+}
+
+/*!* === Изображение на странице поста — на всю ширину контента === *!*/
+/*.post-image {*/
+/*    width: 100%;*/
+/*    padding: 20px;*/
+/*    box-sizing: border-box;*/
+/*}*/
+
+/*.post-image img {*/
+/*    width: 100%;*/
+/*    height: auto;*/
+/*    display: block;*/
+/*    border-radius: 8px;*/
+/*    box-shadow: 0 4px 12px rgba(0,0,0,0.4);*/
+/*}*/
+
+/* === Изображение на странице поста — на всю высоту === */
+.post-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.post-image img {
+    max-height: calc(100vh - 200px); /* оставляем место для заголовка и отступов */
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain; /* ← сохраняет пропорции, вписывает целиком */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}

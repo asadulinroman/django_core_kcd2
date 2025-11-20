@@ -1,0 +1,18 @@
+{% extends 'base.html'%}
+{% block content %}
+<div id='content'>
+    <ul>
+        {% for p in posts %}
+        <li>
+            <p>{{ p.name }}</p>
+            <div class="image-wrapper">
+                <a href="{% url 'post' p.id %}">
+                    <img src="{{ p.path.url }}" alt="{{ p.name }}">
+                </a>
+            </div>
+            <hr>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
