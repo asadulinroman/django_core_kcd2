@@ -1,0 +1,7 @@
+djvenv/
+.env
+htmlcov/
+logs/
+media/
+.coverage
+.idea/
